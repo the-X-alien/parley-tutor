@@ -1,0 +1,36 @@
+# Parley
+
+> Parley is a free, open-source voice AI tutor for middle and high school students. Say it out loud. Work it out.
+
+Parley is a static single-page web app. It has no Parley account server, no database, and no billing. Students sign in with a local profile stored in the browser, paste their own free Google AI Studio (Gemini) API key (Groq is an optional backup), and work through problems with a Socratic tutor that asks one guiding question at a time. The key stays in the browser's local storage and requests go directly from the browser to the AI provider.
+
+## Core pages
+
+- [Home](https://parley-tutor.example/): Overview of how Parley teaches, the session loop, subjects, pricing, and privacy.
+- [AI Tutor](https://parley-tutor.example/ai-tutor): What an AI tutor does in Parley and how it compares with handing over answers.
+- [Voice AI Tutor](https://parley-tutor.example/voice-ai-tutor): Push-to-talk, hands-free, barge-in, and typed fallback.
+- [SAT Tutor](https://parley-tutor.example/sat-tutor): Free SAT Math and Reading & Writing practice with a Socratic tutor.
+- [ACT Tutor](https://parley-tutor.example/act-tutor): Free ACT Math, English, Reading, and Science reasoning practice.
+- [Math Tutor](https://parley-tutor.example/math-tutor): Algebra through calculus, with a shared whiteboard.
+- [Custom Tutor](https://parley-tutor.example/custom-tutor): Build a session around a course, grade level, and goal.
+- [Subjects](https://parley-tutor.example/subjects): Searchable list of 177 subjects and courses.
+- [Pricing](https://parley-tutor.example/pricing): Everything in Parley is free. Bring your own free-tier AI key.
+- [Research](https://parley-tutor.example/research): Why Parley uses Socratic questioning and what research says about tutoring, hints, and drawing.
+- [Safety](https://parley-tutor.example/safety): Privacy, guardian view, AI limits, and what happens when a student mentions self-harm.
+- [About](https://parley-tutor.example/about): Who built Parley, the stack, and the open-source license.
+- [Sign in](https://parley-tutor.example/sign-in): Create or pick a local student or guardian profile stored only in this browser.
+
+## App pages
+
+- `/app`: Student desk. Pick a subject, grade, and goal, then start a session.
+- `/app/tutor?session=...`: Live tutoring session with chat, voice, whiteboard, uploads (PDF and images), and practice.
+- `/app/history`: Every session kept in this browser, with filters and search.
+- `/app/session/:id`: Ended-session recap with AI summary, board snapshot, practice results, and uploads.
+- `/app/progress`: Local progress view for students and guardians (stats, skills, subjects, recaps, safety check-ins).
+- `/app/settings`: AI provider keys, voice and input settings, and local data controls.
+
+## Notes for agents
+
+- All app data is local to the browser: IndexedDB database `parley-db` and localStorage keys prefixed `parley.`.
+- Parley never ships a demo mode or scripted tutor. Without a valid provider key, only setup and settings are shown.
+- Source code: https://github.com/the-X-alien/parley-tutor
