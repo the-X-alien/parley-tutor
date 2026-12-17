@@ -46,7 +46,8 @@ Open the printed URL (default `http://localhost:5173`). Click **Open Parley**, c
 
 ## How it is built
 
-- **Stack:** Vite 7, React 19, TypeScript, React Router, plain CSS design tokens, `pdfjs-dist`, `marked` + `dompurify` + KaTeX for rich replies, `lucide-react` icons. Fonts are Bricolage Grotesque and Atkinson Hyperlegible via `@fontsource`.
+- **Stack:** Vite 7, React 19, TypeScript, React Router, plain CSS design tokens, `pdfjs-dist`, `marked` + `dompurify` + KaTeX for rich replies, `lucide-react` icons. Fonts are Fraunces (display serif) and Mulish (body) via `@fontsource-variable`.
+- **Design:** a warm editorial system — cream and umber paper tones, Fraunces headings, Mulish UI text, pill and pastel accents, soft borders, and paper-collage illustrations. The marketing pages and app screens share the same tokens (`src/styles/base.css`, `src/styles/aristo.css`, `src/styles/aristo-app.css`). All illustrations in `public/images/` are original images made for Parley; no third-party brand assets or copy are used.
 - **Hosting:** static files. Any static host (or the included Freebuff Sites manifest flow) works, with a SPA fallback to `index.html`.
 - **Data:** IndexedDB database `parley-db` with `sessions` and `documents` stores; `localStorage` keys `parley.profiles.v1`, `parley.activeProfile.v1`, `parley.keys.v1`, and `parley.settings.v1`.
 

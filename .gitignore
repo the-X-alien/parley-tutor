@@ -22,3 +22,6 @@ site-manifest.json
 
 deploy/
 public/parley-source.zip
+
+# screenshots
+shots/

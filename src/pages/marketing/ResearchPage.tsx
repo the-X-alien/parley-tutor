@@ -51,7 +51,7 @@ export default function ResearchPage() {
   return (
     <>
       <PageHero
-        tone="white"
+        tone="sun"
         badge="Teaching approach · Plain and honest"
         title={<>Questions before answers. <span className="marker">No miracle claims.</span></>}
         lede="People learn more when they explain their thinking, retrieve ideas from memory, and get feedback that makes them think again. Parley turns that loop into a free tutor."

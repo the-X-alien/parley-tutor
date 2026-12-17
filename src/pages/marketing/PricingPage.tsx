@@ -57,14 +57,14 @@ export default function PricingPage() {
   return (
     <>
       <PageHero
-        tone="paper"
-        badge="Pricing · Everything is free"
-        title={<>The price is <span className="marker">$0.</span> That is the whole pricing page.</>}
-        lede="No tiers, no trial countdown, no card. Every subject and every feature are free for students, forever."
+        tone="lavender"
+        badge="Simple, honest pricing"
+        title={<>Free for every subject. <span className="marker">Forever.</span></>}
+        lede="No tiers, no trial countdown, no card. Every subject and every feature cost $0. You bring a free AI key; Parley never charges you a cent."
         actions={
           <>
             <Link to="/app" className="btn btn-primary btn-lg">Open Parley — free <ArrowRight size={19} aria-hidden="true" /></Link>
-            <a href="#catch" className="btn btn-secondary btn-lg">What&apos;s the catch?</a>
+            <a href="#math" className="btn btn-secondary btn-lg">See the math</a>
           </>
         }
         art={<PageDoodle kind="pricing" />}
@@ -75,7 +75,7 @@ export default function PricingPage() {
           <div className="free-plan-card">
             <div className="free-plan-main">
               <span className="kicker">The only plan</span>
-              <h2 className="h2">Everything, for everyone.</h2>
+              <h2 className="h2">Parley Free. Everything, for everyone.</h2>
               <div className="free-plan-price">
                 <span className="free-price">$0</span>
                 <span className="free-period">forever<br />no card, ever</span>
@@ -102,6 +102,36 @@ export default function PricingPage() {
                 ]}
               />
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section price-math" id="math">
+        <div className="container">
+          <SectionHead
+            kicker="The math"
+            title="Free is not a trick. It is the architecture."
+            lede="Tutoring costs money because someone has to pay for time, servers, and staff. Parley removes the server and lets your browser do the work with a free key you control."
+          />
+          <div className="price-math-grid">
+            <article className="price-math-card">
+              <span className="price-math-tag">Typical human tutor</span>
+              <p className="price-math-figure">$40–$80 <small>/ hour</small></p>
+              <p>Set by the tutor or agency. Booked days ahead, one subject per tutor, and billed for every session.</p>
+            </article>
+            <article className="price-math-card">
+              <span className="price-math-tag">Paid AI study apps</span>
+              <p className="price-math-figure">$20–$40 <small>/ month</small></p>
+              <p>A subscription per student, often with limits on the best explanations, voice time, or uploads.</p>
+            </article>
+            <article className="price-math-card price-math-card--hero">
+              <span className="price-math-tag">Parley</span>
+              <p className="price-math-figure">$0 <small>/ forever</small></p>
+              <p>
+                You bring a free Gemini or Groq key. Your browser stores your sessions and talks straight to the
+                provider. No card, no paywall, nothing to cancel.
+              </p>
+            </article>
           </div>
         </div>
       </section>
@@ -184,7 +214,7 @@ export default function PricingPage() {
         </div>
       </section>
 
-      <FaqList items={FAQ} title="Questions about the $0 plan" kicker="Pricing FAQ" />
+      <FaqList items={FAQ} title="Pricing questions" kicker="FAQ" />
 
       <CtaBand
         title="The price is not going to change."

@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ArrowRight, BookOpen, Search, X } from 'lucide-react';
+import { ArrowRight, Search, X } from 'lucide-react';
 import { usePageMeta } from '../../hooks/usePageMeta';
 import {
   SUBJECT_CATEGORIES,
@@ -11,6 +11,21 @@ import {
   type SubjectCategory,
   type SubjectLevel,
 } from '../../data/subjects';
+
+const CATEGORY_BLURBS: Record<SubjectCategory, string> = {
+  Math: 'From first algebra to calculus and statistics, with step-by-step work on a shared whiteboard.',
+  Science: 'Biology, chemistry, physics, and earth science — with diagrams and practice built from your session.',
+  'English & Writing': 'Close reading, essays, grammar, and literature, with questions that sharpen your own argument.',
+  'History & Social Studies': 'World history, U.S. history, government, and geography. Parley helps you see causes, not just dates.',
+  'World Languages': 'Spanish, French, Mandarin, and more. Practice conversation, grammar, and vocabulary out loud.',
+  'Test Prep': 'SAT, ACT, and AP review that explains the reasoning instead of handing over tricks.',
+  'Arts & Music': 'Music theory, art history, and studio practice, explained in plain language.',
+  'Computer Science': 'Intro programming, Python, web development, and AP CS, with hints before solutions.',
+  'Business & Life Skills': 'Personal finance, economics, and practical skills for life after school.',
+  'IB & International': 'IB, A-Level, and international courses, matched to your syllabus and grade level.',
+};
+
+const QUICK_SEARCHES = ['Algebra', 'Biology', 'SAT', 'Spanish', 'Python', 'IB'];
 
 export default function SubjectsPage() {
   usePageMeta(
@@ -53,42 +68,55 @@ export default function SubjectsPage() {
   }, [filtered]);
 
   const hasFilters = Boolean(query.trim()) || category !== 'All' || level !== 'All';
-  const quickSearches = ['Algebra', 'Biology', 'SAT', 'Spanish', 'Python', 'IB'];
 
   return (
     <>
       <section className="subjects-hero">
         <div className="container">
-          <span className="tag-pill"><BookOpen size={15} aria-hidden="true" /> {SUBJECT_COUNT} subjects &amp; courses</span>
-          <h1 className="page-title">Find your course. Then bring the hard part.</h1>
-          <p className="page-lede">
-            Every subject below is selectable in Parley. Search by course, topic, exam, or category — then start a
-            session that adapts to your grade level and what you upload.
-          </p>
-          <div className="subjects-search-bar">
-            <label htmlFor="subjects-search" className="sr-only">Search subjects and courses</label>
-            <Search size={21} aria-hidden="true" />
-            <input
-              id="subjects-search"
-              type="search"
-              placeholder="Search 177 subjects — try “quadratic”, “genetics”, “Japanese”, “AP”…"
-              value={query}
-              onChange={(event) => updateParam('q', event.target.value)}
-              autoComplete="off"
-            />
-            {query && (
-              <button type="button" className="subjects-search-clear" onClick={() => updateParam('q', '')} aria-label="Clear search">
-                <X size={18} aria-hidden="true" />
-              </button>
-            )}
+          <div className="subjects-hero-grid">
+            <div className="subjects-hero-copy">
+              <span className="kicker">Every subject, one tutor</span>
+              <h1 className="page-title">Subjects Parley tutors</h1>
+              <p className="page-lede">
+                Every subject below is selectable in Parley. Search by course, topic, exam, or category — then start a
+                session that adapts to your grade level and what you upload.
+              </p>
+            </div>
+            <div className="subjects-hero-art" aria-hidden="true">
+              <img src="/images/collage-tutor.webp" alt="" />
+            </div>
           </div>
-          <div className="subject-quick-searches">
-            <span>Try:</span>
-            {quickSearches.map((term) => (
-              <button key={term} type="button" onClick={() => updateParam('q', term)} className={query === term ? 'is-active' : ''}>
-                {term}
-              </button>
-            ))}
+
+          <div className="subjects-search-wrap">
+            <div className="subjects-search-bar">
+              <label htmlFor="subjects-search" className="sr-only">Search subjects and courses</label>
+              <Search size={20} aria-hidden="true" />
+              <input
+                id="subjects-search"
+                type="search"
+                placeholder="Search 177 subjects — try “quadratic”, “genetics”, “Japanese”, “AP”…"
+                value={query}
+                onChange={(event) => updateParam('q', event.target.value)}
+                autoComplete="off"
+              />
+              {query && (
+                <button type="button" className="subjects-search-clear" onClick={() => updateParam('q', '')} aria-label="Clear search">
+                  <X size={18} aria-hidden="true" />
+                </button>
+              )}
+            </div>
+            <p className="subjects-search-count">
+              <strong>{SUBJECT_COUNT} subjects &amp; courses</strong> · math, science, English, languages, test prep, arts,
+              CS, life skills, and IB
+            </p>
+            <div className="subject-quick-searches">
+              <span>Try:</span>
+              {QUICK_SEARCHES.map((term) => (
+                <button key={term} type="button" onClick={() => updateParam('q', term)} className={query === term ? 'is-active' : ''}>
+                  {term}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -121,6 +149,7 @@ export default function SubjectsPage() {
               <label htmlFor="subject-level">Level</label>
               <select
                 id="subject-level"
+                className="select"
                 value={level}
                 onChange={(event) => updateParam('level', event.target.value)}
               >
@@ -162,9 +191,14 @@ export default function SubjectsPage() {
           ) : (
             <div className="subject-groups">
               {grouped.map((group) => (
-                <section className="subject-group" key={group.category} aria-labelledby={`group-${group.category.replace(/[^a-z]/gi, '-')}`}>
+                <section
+                  className="subject-group"
+                  key={group.category}
+                  aria-labelledby={`group-${group.category.replace(/[^a-z]/gi, '-')}`}
+                >
                   <div className="subject-group-head">
                     <h2 id={`group-${group.category.replace(/[^a-z]/gi, '-')}`} className="h3">{group.category}</h2>
+                    <p className="subject-group-blurb">{CATEGORY_BLURBS[group.category]}</p>
                     <span>{group.items.length} {group.items.length === 1 ? 'subject' : 'subjects'}</span>
                   </div>
                   <div className="subject-grid">
@@ -196,12 +230,11 @@ function SubjectCard({ subject }: { subject: Subject }) {
       aria-label={`Start a session in ${subject.name}`}
     >
       <div className="subject-card-top">
-        <span className="subject-card-category">{subject.category}</span>
+        <h3 className="subject-card-name">{subject.name}</h3>
         <span className={`level-badge level-badge--${subject.level.toLowerCase().replace(/\s+/g, '-')}`}>{subject.level}</span>
       </div>
-      <h3 className="subject-card-name">{subject.name}</h3>
       <p className="subject-card-focus">{subject.focus}</p>
-      <span className="subject-card-link">Start a session <ArrowRight size={15} aria-hidden="true" /></span>
+      <span className="subject-card-link" aria-hidden="true">Start a session <ArrowRight size={14} aria-hidden="true" /></span>
     </Link>
   );
 }

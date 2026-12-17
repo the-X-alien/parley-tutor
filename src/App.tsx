@@ -68,9 +68,10 @@ export default function App() {
             <Route path="/research" element={<ResearchPage />} />
             <Route path="/safety" element={<SafetyPage />} />
             <Route path="/about" element={<AboutPage />} />
-            <Route path="/sign-in" element={<LocalSignIn />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
+
+          <Route path="/sign-in" element={<LocalSignIn />} />
 
           <Route path="/app" element={<AppShell />}>
             <Route index element={<Dashboard />} />

@@ -46,7 +46,7 @@ export default function CustomTutorPage() {
   return (
     <>
       <PageHero
-        tone="paper"
+        tone="white"
         badge="Custom tutor · Included free"
         title={<>A tutor that <span className="marker">fits your class,</span> not a generic syllabus.</>}
         lede="Tell Parley your grade, course, and what is coming up. Upload your syllabus, notes, or textbook. Every session adapts — with no application, no sales call, and no fee."

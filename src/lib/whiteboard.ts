@@ -6,11 +6,11 @@ export const BOARD_H = 640;
 export const BOARD_BG = '#FCFCF7';
 
 export const BOARD_PALETTE: Record<BoardColor, string> = {
-  ink: '#14213D',
-  blue: '#2B4DF7',
-  red: '#D94132',
-  green: '#0E8A5F',
-  amber: '#A96900',
+  ink: '#2c1c0e',
+  blue: '#3f6f9c',
+  red: '#c2503f',
+  green: '#5f7a3a',
+  amber: '#b07a14',
 };
 
 export const STUDENT_COLORS: { value: BoardColor; label: string }[] = [

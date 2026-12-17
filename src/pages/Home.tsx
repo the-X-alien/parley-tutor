@@ -1,33 +1,7 @@
-import { useState, type FormEvent } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import {
-  ArrowRight,
-  AudioLines,
-  BadgeCheck,
-  BookOpen,
-  CheckCircle2,
-  FileText,
-  History,
-  Layers,
-  Lightbulb,
-  ListChecks,
-  LockKeyhole,
-  MessageCircleQuestion,
-  PenLine,
-  Search,
-  ShieldCheck,
-  Sparkles,
-  Users,
-} from 'lucide-react';
-import { HeroBoard } from '../components/HeroBoard';
-import { LogoMark } from '../components/Logo';
-import { CompareTable, CtaBand, FaqList, SectionHead } from '../components/MarketingUI';
-import {
-  SUBJECTS,
-  SUBJECTS_BY_CATEGORY,
-  SUBJECT_CATEGORIES,
-  SUBJECT_COUNT,
-} from '../data/subjects';
+import { Link } from 'react-router-dom';
+import { ArrowRight, AudioLines, FileText, ListChecks, PenLine, ShieldCheck, Users } from 'lucide-react';
+import { CtaBand, FaqList } from '../components/MarketingUI';
+import { SUBJECT_COUNT } from '../data/subjects';
 import { usePageMeta } from '../hooks/usePageMeta';
 
 const HOME_FAQ = [
@@ -65,7 +39,7 @@ const HOME_FAQ = [
   },
 ];
 
-const BENTO_SUBJECTS = [
+const SUBJECT_CLOUD = [
   'Algebra 2',
   'AP Biology',
   'Spanish 2',
@@ -74,6 +48,74 @@ const BENTO_SUBJECTS = [
   'Python',
   'IB Physics SL',
   'Geometry',
+  'Music Theory',
+  'Personal Finance',
+];
+
+const FEATURES = [
+  {
+    tone: 'sky',
+    title: 'Learn out loud',
+    text: 'Ask questions out loud, hear explanations in a calm voice, and interrupt whenever you need to. Or switch to typing when you would rather not speak.',
+    linkTo: '/voice-ai-tutor',
+    linkLabel: 'voice AI tutor',
+    art: (
+      <img className="hm-feature-img" src="/images/collage-listening.webp" alt="" />
+    ),
+  },
+  {
+    tone: 'lavender',
+    title: 'An interactive whiteboard',
+    text: 'Parley sketches each step as it explains — lines, labels, shapes, and diagrams. Pick up a pen and add your own work. Every session saves a snapshot.',
+    linkTo: '/ai-tutor',
+    linkLabel: 'AI tutor',
+    art: <img className="hm-feature-img" src="/images/collage-tutor.webp" alt="" />,
+  },
+  {
+    tone: 'ambrosia',
+    title: 'Practice built for you',
+    text: 'Four fresh problems from the conversation, easiest first. A wrong answer gets a nudge, not the key. A right answer gets a short explanation of why it works.',
+    linkTo: '/math-tutor',
+    linkLabel: 'math tutor',
+    art: <img className="hm-feature-img" src="/images/collage-student.webp" alt="" />,
+  },
+  {
+    tone: 'leaf',
+    title: `${SUBJECT_COUNT} subjects and counting`,
+    text: 'Math, science, English, history, world languages, test prep, arts, computer science, life skills, and IB or international courses. One patient tutor for all of them.',
+    linkTo: '/subjects',
+    linkLabel: 'full subject list',
+    art: (
+      <div className="hm-subject-cloud" aria-hidden="true">
+        {SUBJECT_CLOUD.map((name) => (
+          <span key={name}>{name}</span>
+        ))}
+        <span className="hm-subject-more">+{SUBJECT_COUNT - SUBJECT_CLOUD.length} more</span>
+      </div>
+    ),
+  },
+  {
+    tone: 'sun',
+    title: 'Upload your own materials',
+    text: 'PDFs are read in your browser, split into passages, and searched for the pages that matter. Photos of a worksheet go to the model for vision.',
+    linkTo: '/ai-tutor',
+    linkLabel: 'how uploads work',
+    art: (
+      <div className="hm-pdf-art" aria-hidden="true">
+        <span className="hm-pdf"><strong>Ch. 7</strong><i /><i /><i /></span>
+        <span className="hm-pdf hm-pdf--back"><strong>p. 214</strong><i /><i /><i /></span>
+        <span className="hm-pdf-tag">Top pages found</span>
+      </div>
+    ),
+  },
+  {
+    tone: 'olive',
+    title: 'A guardian view, without hovering',
+    text: 'A local guardian profile on the same browser shows recaps, subjects, practice accuracy, skills to revisit, and any safety check-in — in plain language.',
+    linkTo: '/sign-in',
+    linkLabel: 'local profiles',
+    art: <img className="hm-feature-img" src="/images/collage-family.webp" alt="" />,
+  },
 ];
 
 export default function Home() {
@@ -81,427 +123,284 @@ export default function Home() {
     'Parley — a free voice tutor that asks the next question',
     'Parley is a free voice AI tutor for grades 6–12. It asks guiding questions, draws on a shared whiteboard, reads your PDFs, and never just hands over the answer.',
   );
-  const navigate = useNavigate();
-  const [query, setQuery] = useState('');
-
-  const onSearch = (event: FormEvent) => {
-    event.preventDefault();
-    const trimmed = query.trim();
-    navigate(trimmed ? `/subjects?q=${encodeURIComponent(trimmed)}` : '/subjects');
-  };
 
   return (
     <>
-      <section className="hero">
-        <div className="hero-glow" aria-hidden="true" />
-        <div className="container hero-grid">
-          <div className="hero-copy">
-            <span className="tag-pill">
-              <span className="tag-dot" aria-hidden="true" /> Free voice tutor · Grades 6–12
-            </span>
-            <h1 className="hero-title">
-              Say it out loud.
-              <br />
-              <span className="marker">Work it out.</span>
-            </h1>
-            <p className="hero-lede">
-              Parley is a voice tutor that listens, asks the next question, and draws beside you on a shared
-              whiteboard. It never just hands over the answer.
-            </p>
-            <div className="hero-actions">
-              <Link to="/app" className="btn btn-primary btn-lg">
-                Start a free session <ArrowRight size={19} aria-hidden="true" />
-              </Link>
-              <Link to="/ai-tutor" className="btn btn-secondary btn-lg">
-                See how it works
-              </Link>
-            </div>
-            <ul className="hero-points">
-              <li><CheckCircle2 size={18} aria-hidden="true" /> Free forever. No card, no trial clock.</li>
-              <li><CheckCircle2 size={18} aria-hidden="true" /> {SUBJECT_COUNT} subjects, from pre-algebra to AP and IB.</li>
-              <li><CheckCircle2 size={18} aria-hidden="true" /> Your key and your sessions stay in your browser.</li>
-            </ul>
+      <section className="hm-hero">
+        <div className="hm-hero-inner">
+          <h1 className="hm-hero-title">
+            Say it out loud.
+            <br />
+            Work it out.
+          </h1>
+          <p className="hm-hero-sub">A free voice AI tutor for any subject, on your schedule.</p>
+          <div className="hm-hero-actions">
+            <Link to="/app" className="btn btn-primary btn-lg">Try it for free</Link>
           </div>
-          <div className="hero-art">
-            <HeroBoard />
-          </div>
-        </div>
-
-        <div className="container">
-          <div className="fact-strip" aria-label="What Parley includes">
-            <div className="fact">
-              <span className="fact-icon"><AudioLines size={20} aria-hidden="true" /></span>
-              <div><strong>Voice first</strong><span>Talk, interrupt, or type instead.</span></div>
+          <dl className="hm-hero-stats">
+            <div>
+              <dt>{SUBJECT_COUNT}</dt>
+              <dd>subjects, pre-algebra to IB</dd>
             </div>
-            <div className="fact">
-              <span className="fact-icon fact-icon--yellow"><PenLine size={20} aria-hidden="true" /></span>
-              <div><strong>A board you share</strong><span>Steps and sketches, drawn as you talk.</span></div>
+            <div>
+              <dt>$0</dt>
+              <dd>every feature, no card</dd>
             </div>
-            <div className="fact">
-              <span className="fact-icon fact-icon--green"><FileText size={20} aria-hidden="true" /></span>
-              <div><strong>Your own materials</strong><span>PDFs and photos, right in the lesson.</span></div>
+            <div>
+              <dt>0</dt>
+              <dd>servers holding your data</dd>
             </div>
-            <div className="fact">
-              <span className="fact-icon fact-icon--coral"><BadgeCheck size={20} aria-hidden="true" /></span>
-              <div><strong>$0. Every feature.</strong><span>No paywall hiding in the next tab.</span></div>
-            </div>
-          </div>
+          </dl>
         </div>
       </section>
 
-      <section className="section bg-white" id="how">
-        <div className="container">
-          <SectionHead
-            kicker="How it works"
-            title="Three steps. Then it's just you and the problem."
-            lede="No sales call, no trial countdown, no waiting for a weekly slot. Set up once and start whenever homework happens."
-          />
-          <div className="how-grid">
-            <article className="step-card">
-              <div className="step-top">
-                <span className="step-num">1</span>
-                <span className="step-time">About a minute</span>
-              </div>
-              <h3 className="h3">Bring a free key.</h3>
-              <p>
-                Get a free Gemini key from Google AI Studio and paste it into Parley. It stays in this browser. Add
-                a Groq key too if you want a backup.
-              </p>
-              <div className="step-chips">
-                <span>Google AI Studio</span>
-                <span>Optional Groq</span>
-              </div>
-            </article>
-            <article className="step-card step-card--blue">
-              <div className="step-top">
-                <span className="step-num">2</span>
-                <span className="step-time">Talk or type</span>
-              </div>
-              <h3 className="h3">Say what&apos;s confusing.</h3>
-              <p>
-                Hold the mic or go hands-free. Share a problem, a photo, or the chapter PDF. If Parley is mid-sentence,
-                cut in — it stops and listens.
-              </p>
-              <div className="step-chips">
-                <span>Interrupt anytime</span>
-                <span>PDF + photos</span>
-              </div>
-            </article>
-            <article className="step-card">
-              <div className="step-top">
-                <span className="step-num">3</span>
-                <span className="step-time">Work side by side</span>
-              </div>
-              <h3 className="h3">Work it out together.</h3>
-              <p>
-                Parley asks one question at a time and sketches the idea on the board. You draw too. Then save the
-                recap, try fresh practice, and come back later.
-              </p>
-              <div className="step-chips">
-                <span>One question at a time</span>
-                <span>Recap saved</span>
-              </div>
-            </article>
-          </div>
-          <p className="how-note">
-            <LockKeyhole size={16} aria-hidden="true" />
-            No demo bot pretending to be a tutor. Parley only replies after a real AI key is connected.
+      <section className="hm-intro">
+        <div className="container hm-intro-copy">
+          <span className="kicker">A tutor for every question</span>
+          <h2 className="h2">Meet Parley.</h2>
+          <p>
+            Parley is a voice AI tutor built for middle and high school students — and open to anyone who wants to
+            learn. It listens to how you think, asks one guiding question at a time, and sketches on a shared
+            whiteboard while you work it out together.
           </p>
         </div>
+        <div className="hm-panorama">
+          <img src="/images/footer-meadow.webp" alt="" aria-hidden="true" />
+          <div className="hm-panorama-lines">
+            <p className="hm-panorama-big">
+              Answers are easy to find.
+              <br />
+              Understanding takes a guide.
+            </p>
+            <p className="hm-panorama-small">
+              In the age of instant answers, the rare thing is a tutor that waits for your thinking — and asks the next
+              question.
+            </p>
+          </div>
+        </div>
       </section>
 
-      <section className="section">
-        <div className="container split-section">
-          <div className="split-copy">
-            <SectionHead
-              kicker="Questions before answers"
-              title="A tutor that asks, not tells."
-              lede="It is easy to find an answer. Learning starts when you can explain why it works — and do it again on your own."
-            />
+      <section className="hm-split hm-split--white">
+        <div className="container hm-split-grid">
+          <div className="hm-split-art">
+            <img src="/images/collage-listening.webp" alt="" />
+          </div>
+          <div className="hm-split-copy">
+            <span className="kicker">A tutor that listens</span>
+            <h2 className="h2">Parley does not just spit out answers.</h2>
             <p>
-              Parley is built around one habit: keep the next step with the student. When you get stuck, it gives the
-              smallest hint that keeps you moving. When you make a mistake, it asks about the idea underneath.
+              It is a voice AI tutor for middle and high school students, and open to anyone who wants to learn. Say
+              what is confusing, and Parley asks about your thinking before it explains. Interrupt anytime, or type
+              instead.
             </p>
-            <ul className="plain-checks">
-              <li><Lightbulb size={19} aria-hidden="true" /> It waits for your thinking instead of filling the silence.</li>
-              <li><MessageCircleQuestion size={19} aria-hidden="true" /> It asks one guiding question at a time.</li>
-              <li><Layers size={19} aria-hidden="true" /> It traces a wrong step back to the idea that needs work.</li>
-              <li><PenLine size={19} aria-hidden="true" /> It draws the picture, then asks you to explain it back.</li>
-            </ul>
-            <Link to="/research" className="text-link">
-              Read the honest teaching approach <ArrowRight size={16} aria-hidden="true" />
+            <Link to="/ai-tutor" className="btn btn-primary">More features</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="hm-split hm-split--dark">
+        <div className="container hm-split-grid hm-split-grid--reverse">
+          <div className="hm-split-copy">
+            <span className="kicker">Questions before answers</span>
+            <h2 className="h2">Parley isn&apos;t a cheatbot.</h2>
+            <p>
+              A regular chatbot hands over the answer, and the learning stops there. Parley never feeds you the final
+              answer. It asks the next question, gives the smallest useful hint, and keeps the thinking yours.
+            </p>
+            <Link to="/research" className="hm-link-light">
+              Learn about our Socratic style <ArrowRight size={17} aria-hidden="true" />
             </Link>
           </div>
-          <div className="split-table">
-            <CompareTable
-              caption="How a general chatbot compares with Parley"
-              leftLabel="A plain chatbot"
-              rightLabel="Parley"
-              rows={[
-                { label: 'Its goal', left: 'Finish the response.', right: 'Help you finish the thinking.' },
-                { label: '“Just give me the answer.”', left: 'Often hands it over.', right: 'Asks a smaller question instead.' },
-                { label: 'When you slip', left: 'Corrects the step.', right: 'Helps you notice the idea behind it.' },
-                { label: 'When you drift', left: 'Follows wherever you go.', right: 'Gently brings you back to the lesson.' },
-                { label: 'Afterward', left: 'The chat scrolls away.', right: 'Recap, board, and practice are saved for you.' },
-              ]}
-            />
+          <div className="hm-split-art hm-split-art--card">
+            <img src="/images/collage-student.webp" alt="" />
           </div>
         </div>
       </section>
 
-      <section className="section bg-white">
+      <section className="hm-split hm-split--olive">
+        <div className="container hm-split-grid">
+          <div className="hm-split-art hm-split-art--card">
+            <img src="/images/collage-family.webp" alt="" />
+          </div>
+          <div className="hm-split-copy">
+            <span className="kicker">Built around how people learn</span>
+            <h2 className="h2">Parley is built to teach.</h2>
+            <p>
+              Every reply follows a strict teaching loop: ask what you notice, listen to your reasoning, offer a small
+              hint, and ask you to explain the idea back. It adapts to your grade, your course, and the pages you
+              upload.
+            </p>
+            <Link to="/research" className="btn btn-primary">Read our research</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="hm-features">
         <div className="container">
-          <SectionHead
-            kicker="Inside a session"
-            title="Everything a great tutor brings to the table."
-            lede="Talk it through, sketch it out, bring your textbook, and leave with notes you can actually use."
-          />
-          <div className="bento-grid">
-            <article className="bento-card bento-voice">
-              <div className="bento-copy">
-                <span className="icon-tile accent-blue"><AudioLines size={22} aria-hidden="true" /></span>
-                <h3 className="h3">Talk it through, out loud.</h3>
-                <p>
-                  Hold to talk, or turn on hands-free and speak naturally. Parley reads its reply aloud. Start talking
-                  while it speaks and it stops immediately.
-                </p>
-                <Link to="/voice-ai-tutor" className="text-link">Explore the voice tutor <ArrowRight size={16} aria-hidden="true" /></Link>
-              </div>
-              <div className="bento-visual voice-visual" aria-hidden="true">
-                <div className="voice-visual-bubble">
-                  <span className="voice-visual-label"><span className="live-dot" /> Listening</span>
-                  <span className="voice-wave voice-wave--lg"><i /><i /><i /><i /><i /><i /><i /></span>
-                </div>
-                <div className="voice-visual-chips">
-                  <span>Push-to-talk</span><span>Hands-free</span><span>Typed fallback</span>
-                </div>
-              </div>
-            </article>
-
-            <article className="bento-card bento-board">
-              <div className="bento-copy">
-                <span className="icon-tile accent-yellow"><PenLine size={22} aria-hidden="true" /></span>
-                <h3 className="h3">A whiteboard you both draw on.</h3>
-                <p>
-                  Parley draws lines, curves, labels, shapes, and diagrams in steps while it explains. Pick up a pen
-                  and add your own work. Every session saves a snapshot.
-                </p>
-              </div>
-              <div className="bento-board-visual" aria-hidden="true">
-                <svg viewBox="0 0 420 190">
-                  <rect x="1" y="1" width="418" height="188" rx="16" fill="#FCFCF7" stroke="#DDE4F2" />
-                  <text x="26" y="42" fontFamily="Bricolage Grotesque, sans-serif" fontWeight="700" fontSize="22" fill="#14213D">y = 2x + 1</text>
-                  <path d="M26 150 L384 150" stroke="#B9C6E4" strokeWidth="2" />
-                  <path d="M70 30 L384 150" stroke="#2B4DF7" strokeWidth="4" strokeLinecap="round" />
-                  <circle cx="200" cy="110" r="6" fill="#D94132" />
-                  <path d="M200 110 L200 150" stroke="#D94132" strokeWidth="2.5" strokeDasharray="5 5" />
-                  <path d="M200 150 L240 150" stroke="#D94132" strokeWidth="2.5" strokeDasharray="5 5" />
-                  <text x="256" y="76" fontFamily="Atkinson Hyperlegible, sans-serif" fontWeight="700" fontSize="17" fill="#0E8A5F">slope = 2</text>
-                  <path d="M300 138 Q 330 138 346 104" fill="none" stroke="#0E8A5F" strokeWidth="3" strokeLinecap="round" />
-                  <path d="M338 108 L347 102 L349 113" fill="none" stroke="#0E8A5F" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </div>
-            </article>
-
-            <article className="bento-card bento-materials">
-              <span className="icon-tile accent-green"><FileText size={22} aria-hidden="true" /></span>
-              <h3 className="h3">Upload the heavy textbook.</h3>
-              <p>
-                PDFs are read in your browser, split into passages, and searched for the pages that matter. Photos of a
-                worksheet go to the model for vision.
-              </p>
-              <div className="mini-pdf-stack" aria-hidden="true">
-                <span className="mini-pdf"><strong>Ch. 7</strong><i /><i /><i /></span>
-                <span className="mini-pdf mini-pdf--blue"><strong>p. 214</strong><i /><i /><i /></span>
-                <span className="mini-pdf-tag">Top pages found</span>
-              </div>
-            </article>
-
-            <article className="bento-card bento-practice">
-              <span className="icon-tile accent-coral"><ListChecks size={22} aria-hidden="true" /></span>
-              <h3 className="h3">Practice that follows the conversation.</h3>
-              <p>
-                Ask for a set and Parley builds fresh problems from what you just worked on. Answers are checked by
-                meaning, and wrong answers get a hint — not the key.
-              </p>
-              <div className="mini-problem" aria-hidden="true">
-                <span className="chip chip--coral">medium</span>
-                <p>Solve 2(x − 3) = 14. What comes first?</p>
-                <div><span className="mini-answer">x = 10</span><span className="mini-try">Try again</span></div>
-              </div>
-            </article>
-
-            <article className="bento-card bento-recap">
-              <span className="icon-tile accent-blue"><History size={22} aria-hidden="true" /></span>
-              <h3 className="h3">Leave with a recap, not a scrollback.</h3>
-              <p>
-                End a session and get a plain summary: what you covered, what clicked, what is still shaky, and what
-                to try next. The whiteboard and uploads stay with it.
-              </p>
-              <div className="mini-recap" aria-hidden="true">
-                <div className="mini-recap-head"><LogoMark size={22} /> <span>Session recap</span></div>
-                <div className="mini-recap-line"><i className="dot dot--green" /><span>You explained the distributive step.</span></div>
-                <div className="mini-recap-line"><i className="dot dot--yellow" /><span>Still shaky: signs when dividing by a negative.</span></div>
-                <div className="mini-recap-line"><i className="dot dot--blue" /><span>Next: two fresh inequality problems.</span></div>
-              </div>
-            </article>
-
-            <article className="bento-card bento-guardian">
-              <span className="icon-tile accent-yellow"><Users size={22} aria-hidden="true" /></span>
-              <h3 className="h3">A guardian view, without hovering.</h3>
-              <p>
-                A local guardian profile shows recaps, subjects, practice accuracy, and skills to revisit — in plain
-                language, on the same browser.
-              </p>
-              <div className="mini-progress" aria-hidden="true">
-                <div><span>Distributive property</span><strong>4/5</strong></div>
-                <div className="bar"><i style={{ width: '80%' }} /></div>
-                <div><span>Negative coefficients</span><strong>1/3</strong></div>
-                <div className="bar"><i className="bar-warn" style={{ width: '33%' }} /></div>
-              </div>
-            </article>
-
-            <article className="bento-card bento-subjects">
-              <div className="bento-copy">
-                <span className="icon-tile accent-blue"><BookOpen size={22} aria-hidden="true" /></span>
-                <h3 className="h3">{SUBJECT_COUNT} subjects. One patient tutor.</h3>
-                <p>
-                  Math, sciences, English, history, world languages, test prep, arts, computer science, life skills,
-                  and IB or international courses. Tap a subject and Parley adapts.
-                </p>
-                <Link to="/subjects" className="text-link">Browse every subject <ArrowRight size={16} aria-hidden="true" /></Link>
-              </div>
-              <div className="bento-subject-cloud" aria-hidden="true">
-                {BENTO_SUBJECTS.map((name) => <span key={name}>{name}</span>)}
-                <span className="more-pill">+{SUBJECT_COUNT - BENTO_SUBJECTS.length} more</span>
-              </div>
-            </article>
-
-            <article className="bento-card bento-free">
-              <div>
-                <span className="free-sticker">$0</span>
-                <h3 className="h3">Free is the whole plan.</h3>
-                <p>
-                  Every subject, every feature, every session. No “Pro” button waiting in the corner. The only thing
-                  you bring is a free key.
-                </p>
-              </div>
-              <Link to="/pricing" className="btn btn-secondary btn-sm">See what free includes</Link>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container subject-teaser">
-          <div className="subject-teaser-copy">
-            <SectionHead
-              kicker="Subject coverage"
-              title="From first equations to IB Theory of Knowledge."
-              lede="Every subject in the catalog works the same way: Parley adapts its questions, vocabulary, and sketches to the course and your grade."
-            />
-            <form className="subject-search" onSubmit={onSearch} role="search">
-              <label htmlFor="home-subject-search" className="sr-only">Search 177 subjects</label>
-              <Search size={19} aria-hidden="true" />
-              <input
-                id="home-subject-search"
-                type="search"
-                placeholder="Try “calculus”, “biology”, or “Spanish”"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-              />
-              <button type="submit" className="btn btn-primary btn-sm">Search subjects</button>
-            </form>
-            <div className="subject-category-list">
-              {SUBJECT_CATEGORIES.map((category) => (
-                <Link key={category} to={`/subjects?category=${encodeURIComponent(category)}`} className="subject-category-row">
-                  <span>{category}</span>
-                  <strong>{SUBJECTS_BY_CATEGORY[category].length}</strong>
-                </Link>
-              ))}
-            </div>
-          </div>
-          <div className="subject-teaser-card">
-            <div className="subject-teaser-card-head">
-              <span className="kicker">A few favorites</span>
-              <strong>{SUBJECT_COUNT} subjects &amp; courses</strong>
-            </div>
-            <div className="subject-favorite-list">
-              {[
-                ['Algebra 1', 'High school'],
-                ['AP Chemistry', 'AP'],
-                ['SAT Math', 'Exam'],
-                ['IB Math: Analysis & Approaches HL', 'IB'],
-                ['Spanish Conversation', 'Any'],
-                ['Python Programming', 'Any'],
-                ['AP US History', 'AP'],
-                ['Creative Writing', 'Any'],
-              ].map(([name, level]) => (
-                <Link key={name} to={`/subjects?q=${encodeURIComponent(name)}`} className="subject-favorite">
-                  <span>{name}</span>
-                  <em>{level}</em>
-                </Link>
-              ))}
-            </div>
-            <p className="subject-teaser-foot">
-              {SUBJECTS.length === 177 ? '177 subjects, checked and searchable.' : `${SUBJECTS.length} subjects, checked and searchable.`} Not sure where to start? Pick your course — Parley will ask what you are working on.
+          <div className="hm-features-head">
+            <span className="kicker">Features</span>
+            <h2 className="h2">Every tool a good tutor would use.</h2>
+            <p>
+              Talk things through, work side by side, and come back next time to a tutor that knows where you left off.
             </p>
           </div>
-        </div>
-      </section>
-
-      <section className="section bg-ink honesty-section">
-        <div className="container">
-          <SectionHead
-            light
-            kicker="Built honestly"
-            title="Warm, patient, and clear about the limits."
-            lede="A study tool should be honest about what it is, what it stores, and when a human should step in."
-          />
-          <div className="honesty-grid">
-            <article className="honesty-card">
-              <span className="honesty-icon"><ShieldCheck size={24} aria-hidden="true" /></span>
-              <h3 className="h3">It stays on the lesson.</h3>
-              <p>
-                Parley redirects off-topic conversations, refuses to help with live tests, and stops teaching to
-                encourage a trusted adult or 988 if a student mentions self-harm. It is not a therapist or an
-                emergency service.
-              </p>
-              <Link to="/safety" className="text-link text-link--light">See the safety guardrails <ArrowRight size={16} aria-hidden="true" /></Link>
-            </article>
-            <article className="honesty-card">
-              <span className="honesty-icon honesty-icon--yellow"><LockKeyhole size={24} aria-hidden="true" /></span>
-              <h3 className="h3">Your browser holds your data.</h3>
-              <p>
-                There is no Parley account server, no analytics, and no data selling. Profiles, sessions, uploads, and
-                your key stay in this browser. Messages and selected upload excerpts go directly to the AI provider
-                you choose.
-              </p>
-              <Link to="/safety" className="text-link text-link--light">Read what is stored <ArrowRight size={16} aria-hidden="true" /></Link>
-            </article>
-            <article className="honesty-card">
-              <span className="honesty-icon honesty-icon--coral"><Sparkles size={24} aria-hidden="true" /></span>
-              <h3 className="h3">It is AI, and it can be wrong.</h3>
-              <p>
-                We do not claim a Stanford partnership or a research lab. Parley uses a strong teaching prompt,
-                structured outputs, and checks you can see. Always sanity-check big claims with your teacher or
-                textbook.
-              </p>
-              <Link to="/research" className="text-link text-link--light">Read the teaching approach <ArrowRight size={16} aria-hidden="true" /></Link>
-            </article>
+          <div className="hm-feature-grid">
+            {FEATURES.map((feature) => (
+              <article className={`hm-feature-card hm-feature-card--${feature.tone}`} key={feature.title}>
+                <div className="hm-feature-art">{feature.art}</div>
+                <div className="hm-feature-copy">
+                  <h3>{feature.title}</h3>
+                  <p>{feature.text}</p>
+                  <Link to={feature.linkTo} className="hm-inline-link">
+                    {feature.linkLabel}
+                  </Link>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      <FaqList items={HOME_FAQ} title="A few things you might wonder." />
+      <section className="hm-audience">
+        <div className="container">
+          <span className="kicker">Who Parley is for</span>
+
+          <div className="hm-aud">
+            <h2 className="hm-aud-title">
+              <span className="hm-aud-hl">Students</span>
+            </h2>
+            <div className="hm-aud-grid">
+              <div className="hm-aud-art">
+                <img src="/images/collage-student.webp" alt="" />
+              </div>
+              <ul className="hm-aud-list">
+                <li>
+                  <span className="hm-aud-icon" aria-hidden="true"><AudioLines size={19} /></span>
+                  <div>
+                    <strong>Voice or typed sessions</strong>
+                    <p>Talk it out, interrupt anytime, or type when you would rather not speak.</p>
+                  </div>
+                </li>
+                <li>
+                  <span className="hm-aud-icon" aria-hidden="true"><ListChecks size={19} /></span>
+                  <div>
+                    <strong>Practice after every session</strong>
+                    <p>Four fresh problems from what you just worked on, with hints before answers.</p>
+                  </div>
+                </li>
+                <li>
+                  <span className="hm-aud-icon" aria-hidden="true"><PenLine size={19} /></span>
+                  <div>
+                    <strong>Recaps you can use</strong>
+                    <p>What you covered, what clicked, and what to try next — saved with the board and uploads.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <Link to="/app" className="hm-arrow-link">
+              Try Parley free <ArrowRight size={17} aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="hm-aud">
+            <h2 className="hm-aud-title">
+              <span className="hm-aud-hl hm-aud-hl--sky">Parents and guardians</span>
+            </h2>
+            <div className="hm-aud-grid hm-aud-grid--reverse">
+              <ul className="hm-aud-list">
+                <li>
+                  <span className="hm-aud-icon" aria-hidden="true"><Users size={19} /></span>
+                  <div>
+                    <strong>A local guardian view</strong>
+                    <p>Recaps, subjects, practice accuracy, and skills to revisit — in plain language.</p>
+                  </div>
+                </li>
+                <li>
+                  <span className="hm-aud-icon" aria-hidden="true"><ShieldCheck size={19} /></span>
+                  <div>
+                    <strong>Safety check-ins</strong>
+                    <p>If a lesson pauses for a safety check-in, you can see it in the guardian view.</p>
+                  </div>
+                </li>
+                <li>
+                  <span className="hm-aud-icon" aria-hidden="true"><FileText size={19} /></span>
+                  <div>
+                    <strong>No account, no cloud</strong>
+                    <p>Profiles and sessions stay in this browser. Parley has no server that sees them.</p>
+                  </div>
+                </li>
+              </ul>
+              <div className="hm-aud-art">
+                <img src="/images/collage-family.webp" alt="" />
+              </div>
+            </div>
+            <Link to="/safety" className="hm-arrow-link">
+              How Parley keeps learners safe <ArrowRight size={17} aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="hm-frame-section">
+        <div className="container hm-frame-wrap">
+          <div className="hm-frame">
+            <span className="hm-frame-mark" aria-hidden="true">“</span>
+            <blockquote>
+              I wanted the kind of tutor families pay for to be free and open to anyone. That is the whole reason
+              Parley exists.
+            </blockquote>
+            <p className="hm-frame-name">
+              Dhiaan Dave <span>builder of Parley, 9th grade</span>
+            </p>
+          </div>
+          <Link to="/about" className="hm-arrow-link hm-frame-link">
+            Read the story behind Parley <ArrowRight size={17} aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
+
+      <FaqList items={HOME_FAQ} title="FAQ" kicker="" />
 
       <CtaBand
         title="Bring the question. Leave with the idea."
-        text="Open Parley on a laptop, tablet, or phone. It is free, and there is nothing to cancel."
-        primaryLabel="Start your first session"
+        text="For homework, or anything you have been meaning to understand, Parley meets you where you are. Bring tonight's question and work it out together."
+        primaryLabel="Try Parley today"
         secondaryTo="/pricing"
         secondaryLabel="See the $0 plan"
       />
+
+      <section className="hm-notebook">
+        <div className="container">
+          <div className="hm-notebook-head">
+            <span className="kicker">Keep reading</span>
+            <h2 className="h2">From the tutor&apos;s desk</h2>
+            <p>Short reads on how Parley teaches, what it stores, and how to get the most from a session.</p>
+          </div>
+          <div className="hm-note-grid">
+            <Link to="/ai-tutor" className="hm-note-card hm-note-card--sky">
+              <div className="hm-note-img">
+                <img src="/images/collage-listening.webp" alt="" />
+              </div>
+              <span className="kicker">Guide</span>
+              <h3>The AI tutor that asks before it tells</h3>
+            </Link>
+            <Link to="/research" className="hm-note-card hm-note-card--sun">
+              <div className="hm-note-img">
+                <img src="/images/collage-student.webp" alt="" />
+              </div>
+              <span className="kicker">Research</span>
+              <h3>Why a hint beats the answer</h3>
+            </Link>
+            <Link to="/safety" className="hm-note-card hm-note-card--leaf">
+              <div className="hm-note-img">
+                <img src="/images/collage-family.webp" alt="" />
+              </div>
+              <span className="kicker">Safety</span>
+              <h3>What stays in your browser, and what never leaves it</h3>
+            </Link>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

@@ -54,7 +54,7 @@ export default function AiTutorPage() {
   return (
     <>
       <PageHero
-        tone="white"
+        tone="paper"
         badge="AI tutor · How it works"
         title={<>An AI tutor that teaches, <span className="marker">not tells.</span></>}
         lede="Parley listens to how you think, talks you through the next step, and sketches the idea on a shared whiteboard. It keeps the final move yours."

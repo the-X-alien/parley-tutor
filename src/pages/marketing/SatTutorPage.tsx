@@ -70,7 +70,7 @@ export default function SatTutorPage() {
   return (
     <>
       <PageHero
-        tone="white"
+        tone="leaf"
         badge="SAT prep · Math + Reading & Writing"
         title={<>SAT prep that asks <span className="marker">why.</span></>}
         lede="Bring a question you missed. Parley helps you find the step where the reasoning slipped, then gives you a fresh one to try. No score promises — just better practice."

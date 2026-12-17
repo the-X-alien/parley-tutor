@@ -54,7 +54,7 @@ export default function VoiceAiTutorPage() {
   return (
     <>
       <PageHero
-        tone="paper"
+        tone="sky"
         badge="Voice AI tutor · Push-to-talk & hands-free"
         title={<>A voice tutor that <span className="marker">actually listens.</span></>}
         lede="Say the confusing part out loud. Parley answers, asks one question back, and sketches it on the board. Start talking while it is speaking and it stops — instantly."

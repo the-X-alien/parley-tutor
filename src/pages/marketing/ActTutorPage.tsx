@@ -51,7 +51,7 @@ export default function ActTutorPage() {
   return (
     <>
       <PageHero
-        tone="paper"
+        tone="leaf"
         badge="ACT prep · Math + English"
         title={<>The ACT tutor who asks for your <span className="marker">reasoning first.</span></>}
         lede="Work through ACT Math and English out loud, one step at a time, with a shared whiteboard and fresh practice. Reading and Science practice is here too."

@@ -49,7 +49,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        tone="white"
+        tone="leaf"
         badge="About Parley"
         title={<>Built by a student who wanted the good stuff to be <span className="marker">free.</span></>}
         lede="Parley is an independent voice tutor made by Dhiaan Dave, a 9th grader at Milpitas High School in California. No investors, no subscriptions, no fine print."

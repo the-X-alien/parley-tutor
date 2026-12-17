@@ -63,7 +63,7 @@ export default function MathTutorPage() {
   return (
     <>
       <PageHero
-        tone="white"
+        tone="sun"
         badge="Math tutor · Grades 6–12"
         title={<>Math makes sense when you <span className="marker">say it out loud.</span></>}
         lede="From first equations to AP Calculus. Parley asks for your next step, sketches the picture on a shared whiteboard, and never just hands over x."

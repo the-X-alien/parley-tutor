@@ -37,19 +37,20 @@ export function PageHero({
   lede: ReactNode;
   actions?: ReactNode;
   art?: ReactNode;
-  tone?: 'paper' | 'white' | 'blue' | 'ink';
+  tone?: 'paper' | 'white' | 'blue' | 'ink' | 'leaf' | 'sun' | 'sky' | 'lavender';
 }) {
   return (
     <section className={`page-hero page-hero--${tone} ${art ? '' : 'page-hero--solo'}`}>
       <div className="container page-hero-grid">
         <div className="page-hero-copy">
-          <span className="tag-pill">{badge}</span>
+          <span className="kicker">{badge}</span>
           <h1 className="page-title">{title}</h1>
           <p className="page-lede">{lede}</p>
           {actions && <div className="hero-actions">{actions}</div>}
         </div>
         {art && <div className="page-hero-art">{art}</div>}
       </div>
+      <div className="page-hero-tear" aria-hidden="true" />
     </section>
   );
 }
@@ -71,12 +72,12 @@ export function CtaBand({
 }) {
   return (
     <section className="cta-band">
+      <img className="cta-band-art" src="/images/footer-meadow.webp" alt="" aria-hidden="true" />
       <div className="container">
         <div className="cta-band-card">
-          <div className="cta-band-copy">
-            <h2 className="h2">{title}</h2>
-            <p>{text}</p>
-          </div>
+          <span className="kicker">Start tonight</span>
+          <h2 className="h2">{title}</h2>
+          <p>{text}</p>
           <div className="cta-band-actions">
             <Link to={primaryTo} className="btn btn-yellow btn-lg">
               {primaryLabel} <ArrowRight size={18} aria-hidden="true" />
@@ -103,11 +104,7 @@ export function FaqList({ items, title, kicker = 'Questions, answered' }: { item
     <section className="section faq-section">
       <div className="container faq-layout">
         <div className="faq-intro">
-          {title ? (
-            <SectionHead kicker={kicker} title={title} />
-          ) : (
-            <SectionHead kicker={kicker} title="A few things you might wonder." />
-          )}
+          <SectionHead kicker={kicker} title={title ?? 'FAQ'} lede="A few things you might wonder before getting started." />
         </div>
         <div className="faq-list">
           {items.map((item) => (
