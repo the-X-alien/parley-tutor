@@ -16,3 +16,9 @@ coverage
 freebuff-manifest.json
 .freebuff
 screenshots
+
+.parley-site.json
+site-manifest.json
+
+deploy/
+public/parley-source.zip

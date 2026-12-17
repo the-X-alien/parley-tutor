@@ -4,7 +4,7 @@
 
 Parley is a free voice AI tutor for middle and high school students. It talks with you, asks the next question instead of handing over the answer, draws beside you on a shared whiteboard, reads your textbook pages, and keeps a recap at the end. It runs entirely in the browser and uses your own free Google Gemini key (with Groq as an optional backup).
 
-- Live app: [LIVE_URL_PLACEHOLDER](LIVE_URL_PLACEHOLDER)
+- Live app: [https://parley-6pja80.freebuff.site](https://parley-6pja80.freebuff.site)
 - Source: [github.com/the-X-alien/parley-tutor](https://github.com/the-X-alien/parley-tutor)
 - License: MIT
 
